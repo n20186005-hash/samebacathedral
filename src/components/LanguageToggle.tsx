@@ -2,7 +2,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { usePathname, useRouter } from 'next/navigation';
-import { getRouteLocaleFromPath, getLocalizedHomePath, isRoutedLocale } from '@/lib/locale-routing';
+import { getRouteLocaleFromPath, getLocalizedHomePath, isRoutedLocale, localizedPath } from '@/lib/locale-routing';
+import { samebaMapPath } from '@/lib/sameba-map-routing';
 
 const languages = [
   { code: 'ka', label: '\u10E5\u10D0\u10E0\u10D7\u10E3\u10DA\u10D8' },
@@ -40,7 +41,9 @@ export default function LanguageToggle() {
     const normalizedPath = pathname.replace(/\/$/, '') || '/';
     const isHomeRoute = normalizedPath === '/' || Boolean(currentRouteLocale && normalizedPath === `/${currentRouteLocale}`);
 
-    if (pathname.includes('/nearby/')) {
+    if (normalizedPath === localizedPath(currentRouteLocale ?? 'ka', samebaMapPath).slice(0, -1)) {
+      router.push(localizedPath(code, samebaMapPath));
+    } else if (pathname.includes('/nearby/')) {
       const suffix = pathname.slice(pathname.indexOf('/nearby/'));
       router.push(`${code === 'ka' ? '' : `/${code}`}${suffix}`);
     } else if (isHomeRoute && (isRoutedLocale(code) || currentRouteLocale)) {

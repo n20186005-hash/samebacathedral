@@ -11,6 +11,7 @@
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
   },
+  "previews": {},
   "images": { "binding": "IMAGES" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "samebacathedral" }]
 }
